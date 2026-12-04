@@ -1,0 +1,233 @@
+{"fn":"pytimeparse:parse","args":["1-04:18:35"],"kwargs":{},"result":101915,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-04:18:35"],"kwargs":{},"result":101915,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1:04:18:35"],"kwargs":{},"result":101915,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["12:25:02"],"kwargs":{},"result":44702,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["04:18"],"kwargs":{},"result":258,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["04:18"],"kwargs":{"granularity":"minutes"},"result":15480,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-04:18:35.25"],"kwargs":{},"result":101915.25,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["-1-04:18:35.25"],"kwargs":{},"result":-101915.25,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1--04:18:35"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-4:18:35"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-04:18"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-04:18:35 extra"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1.5-04:18:35"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-04-18:35"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-04:18-35"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["1-04:18:35"],"kwargs":{"granularity":"minutes"},"result":101915,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["-1-04:18:35"],"kwargs":{},"result":-101915,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["+1-04:18:35"],"kwargs":{},"result":101915,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["  - 1-04:18:35  "],"kwargs":{},"result":-101915,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["0-00:00:00"],"kwargs":{},"result":0,"error":null,"state":null}
+{"fn":"pytimeparse:parse","args":["12-04:18:35"],"kwargs":{},"result":1052315,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:24"],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":[":22"],"kwargs":{},"result":22,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 minute, 24 secs"],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1m24s"],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 minutes"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 seconds"],"kwargs":{},"result":1.2,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["- 1 minute"],"kwargs":{},"result":-60,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+ 1 minute"],"kwargs":{},"result":60,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:30"],"kwargs":{},"result":90,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:30"],"kwargs":{"granularity":"minutes"},"result":5400,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4.1m"],"kwargs":{},"result":246,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4.1m"],"kwargs":{},"result":246,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4.1m"],"kwargs":{},"result":-246,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4.1h"],"kwargs":{},"result":14760,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4.1h"],"kwargs":{},"result":14760,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4.1h"],"kwargs":{},"result":-14760,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["8.2h"],"kwargs":{},"result":29520,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+8.2h"],"kwargs":{},"result":29520,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-8.2h"],"kwargs":{},"result":-29520,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.13h"],"kwargs":{},"result":4068,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.13h"],"kwargs":{},"result":4068,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.13h"],"kwargs":{},"result":-4068,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["0.7d"],"kwargs":{},"result":60480,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+0.7d"],"kwargs":{},"result":60480,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-0.7d"],"kwargs":{},"result":-60480,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["2.3d"],"kwargs":{},"result":198720,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+2.3d"],"kwargs":{},"result":198720,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-2.3d"],"kwargs":{},"result":-198720,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["0.41w"],"kwargs":{},"result":247968,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+0.41w"],"kwargs":{},"result":247968,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-0.41w"],"kwargs":{},"result":-247968,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4.1 minutes"],"kwargs":{},"result":246,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4.1 minutes"],"kwargs":{},"result":246,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4.1 minutes"],"kwargs":{},"result":-246,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4.1h30s"],"kwargs":{},"result":14790,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4.1h30s"],"kwargs":{},"result":14790,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4.1h30s"],"kwargs":{},"result":-14790,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.33333h"],"kwargs":{},"result":4799,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.33333h"],"kwargs":{},"result":4799,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.33333h"],"kwargs":{},"result":-4799,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.5m30s"],"kwargs":{},"result":120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.5m30s"],"kwargs":{},"result":120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.5m30s"],"kwargs":{},"result":-120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["0.5h10s"],"kwargs":{},"result":1810,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+0.5h10s"],"kwargs":{},"result":1810,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-0.5h10s"],"kwargs":{},"result":-1810,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["0.5d1s"],"kwargs":{},"result":43201,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+0.5d1s"],"kwargs":{},"result":43201,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-0.5d1s"],"kwargs":{},"result":-43201,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["0.5w1s"],"kwargs":{},"result":302401,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+0.5w1s"],"kwargs":{},"result":302401,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-0.5w1s"],"kwargs":{},"result":-302401,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["invalid\ninput"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 hour\ninvalid"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1\n2h"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 hour\n2 minutes"],"kwargs":{},"result":3720,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1 hour\r\n2 minutes"],"kwargs":{},"result":-3720,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+ 1 day\n 2:03:04"],"kwargs":{},"result":93784,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["\n1 minute\n\n"],"kwargs":{},"result":60,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["32m"],"kwargs":{},"result":1920,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+32m"],"kwargs":{},"result":1920,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-32m"],"kwargs":{},"result":-1920,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["2:04:13:02.266"],"kwargs":{},"result":187982.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+2:04:13:02.266"],"kwargs":{},"result":187982.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-2:04:13:02.266"],"kwargs":{},"result":-187982.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["2 days,  4:13:02"],"kwargs":{},"result":187982,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+2 days,  4:13:02"],"kwargs":{},"result":187982,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-2 days,  4:13:02"],"kwargs":{},"result":-187982,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["2 days,  4:13:02.266"],"kwargs":{},"result":187982.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+2 days,  4:13:02.266"],"kwargs":{},"result":187982.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-2 days,  4:13:02.266"],"kwargs":{},"result":-187982.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5hr34m56s"],"kwargs":{},"result":20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5hr34m56s"],"kwargs":{},"result":20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5hr34m56s"],"kwargs":{},"result":-20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5 hours, 34 minutes, 56 seconds"],"kwargs":{},"result":20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5 hours, 34 minutes, 56 seconds"],"kwargs":{},"result":20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5 hours, 34 minutes, 56 seconds"],"kwargs":{},"result":-20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5 hrs, 34 mins, 56 secs"],"kwargs":{},"result":20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5 hrs, 34 mins, 56 secs"],"kwargs":{},"result":20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5 hrs, 34 mins, 56 secs"],"kwargs":{},"result":-20096,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["2 days, 5 hours, 34 minutes, 56 seconds"],"kwargs":{},"result":192896,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+2 days, 5 hours, 34 minutes, 56 seconds"],"kwargs":{},"result":192896,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-2 days, 5 hours, 34 minutes, 56 seconds"],"kwargs":{},"result":-192896,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.75 s"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.75 s"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.75 s"],"kwargs":{},"result":-1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.75 sec"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.75 sec"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.75 sec"],"kwargs":{},"result":-1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.75 secs"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.75 secs"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.75 secs"],"kwargs":{},"result":-1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.75 second"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.75 second"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.75 second"],"kwargs":{},"result":-1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.75 seconds"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.75 seconds"],"kwargs":{},"result":1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.75 seconds"],"kwargs":{},"result":-1.75,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 m"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.2 m"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.2 m"],"kwargs":{},"result":-72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 min"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.2 min"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.2 min"],"kwargs":{},"result":-72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 mins"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.2 mins"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.2 mins"],"kwargs":{},"result":-72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["2h32m"],"kwargs":{},"result":9120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+2h32m"],"kwargs":{},"result":9120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-2h32m"],"kwargs":{},"result":-9120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 minute"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.2 minute"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.2 minute"],"kwargs":{},"result":-72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 minutes"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.2 minutes"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.2 minutes"],"kwargs":{},"result":-72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["172 hours"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+172 hours"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-172 hours"],"kwargs":{},"result":-619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["172 hr"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+172 hr"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-172 hr"],"kwargs":{},"result":-619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["172 h"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+172 h"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-172 h"],"kwargs":{},"result":-619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["172 hrs"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+172 hrs"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-172 hrs"],"kwargs":{},"result":-619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["172 hour"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+172 hour"],"kwargs":{},"result":619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-172 hour"],"kwargs":{},"result":-619200,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.24 days"],"kwargs":{},"result":107136,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1.24 days"],"kwargs":{},"result":107136,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1.24 days"],"kwargs":{},"result":-107136,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5 d"],"kwargs":{},"result":432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5 d"],"kwargs":{},"result":432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5 d"],"kwargs":{},"result":-432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5 day"],"kwargs":{},"result":432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5 day"],"kwargs":{},"result":432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5 day"],"kwargs":{},"result":-432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["3d2h32m"],"kwargs":{},"result":268320,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+3d2h32m"],"kwargs":{},"result":268320,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-3d2h32m"],"kwargs":{},"result":-268320,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5 days"],"kwargs":{},"result":432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5 days"],"kwargs":{},"result":432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5 days"],"kwargs":{},"result":-432000,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5.6 wk"],"kwargs":{},"result":3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5.6 wk"],"kwargs":{},"result":3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5.6 wk"],"kwargs":{},"result":-3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5.6 week"],"kwargs":{},"result":3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5.6 week"],"kwargs":{},"result":3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5.6 week"],"kwargs":{},"result":-3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["5.6 weeks"],"kwargs":{},"result":3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+5.6 weeks"],"kwargs":{},"result":3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-5.6 weeks"],"kwargs":{},"result":-3386880,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1w3d2h32m"],"kwargs":{},"result":873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1w3d2h32m"],"kwargs":{},"result":873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1w3d2h32m"],"kwargs":{},"result":-873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1w 3d 2h 32m"],"kwargs":{},"result":873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1w 3d 2h 32m"],"kwargs":{},"result":873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1w 3d 2h 32m"],"kwargs":{},"result":-873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 w 3 d 2 h 32 m"],"kwargs":{},"result":873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+1 w 3 d 2 h 32 m"],"kwargs":{},"result":873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-1 w 3 d 2 h 32 m"],"kwargs":{},"result":-873120,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4:13"],"kwargs":{},"result":253,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4:13"],"kwargs":{},"result":253,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4:13"],"kwargs":{},"result":-253,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4:13:02"],"kwargs":{},"result":15182,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4:13:02"],"kwargs":{},"result":15182,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4:13:02"],"kwargs":{},"result":-15182,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4:13:02.266"],"kwargs":{},"result":15182.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4:13:02.266"],"kwargs":{},"result":15182.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4:13:02.266"],"kwargs":{},"result":-15182.266,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":[":13"],"kwargs":{},"result":13,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+:13"],"kwargs":{},"result":13,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-:13"],"kwargs":{},"result":-13,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4:32"],"kwargs":{"granularity":"minutes"},"result":16320,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4:32"],"kwargs":{"granularity":"minutes"},"result":16320,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4:32"],"kwargs":{"granularity":"minutes"},"result":-16320,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["4:32:02"],"kwargs":{"granularity":"minutes"},"result":16322,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+4:32:02"],"kwargs":{"granularity":"minutes"},"result":16322,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-4:32:02"],"kwargs":{"granularity":"minutes"},"result":-16322,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["7:02.223"],"kwargs":{"granularity":"minutes"},"result":422.223,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+7:02.223"],"kwargs":{"granularity":"minutes"},"result":422.223,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-7:02.223"],"kwargs":{"granularity":"minutes"},"result":-422.223,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["0:02"],"kwargs":{"granularity":"seconds"},"result":2,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+0:02"],"kwargs":{"granularity":"seconds"},"result":2,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-0:02"],"kwargs":{"granularity":"seconds"},"result":-2,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["32 min"],"kwargs":{},"result":1920,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 min"],"kwargs":{},"result":60,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 hours"],"kwargs":{},"result":3600,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 day"],"kwargs":{},"result":86400,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 sec"],"kwargs":{},"result":1,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+32 m 1 s"],"kwargs":{},"result":1921,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+ 32 m 1 s"],"kwargs":{},"result":1921,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["-32 m 1 s"],"kwargs":{},"result":-1921,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["- 32 m 1 s"],"kwargs":{},"result":-1921,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["32 m - 1 s"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["32 m + 1 s"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["|5m"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["| 5m"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["|1:24"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:24"],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":[":22"],"kwargs":{},"result":22,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1 minute, 24 secs"],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1m24s"],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 minutes"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 seconds"],"kwargs":{},"result":1.2,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["- 1 minute"],"kwargs":{},"result":-60,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["+ 1 minute"],"kwargs":{},"result":60,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:30"],"kwargs":{},"result":90,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:30"],"kwargs":{"granularity":"minutes"},"result":5400,"error":null,"state":null}

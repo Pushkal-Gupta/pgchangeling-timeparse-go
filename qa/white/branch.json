@@ -1,0 +1,196 @@
+{
+  "original": {
+    "hit": 12,
+    "tool": "coverage.py 7.18.0 --branch",
+    "total": 12,
+    "unreached": []
+  },
+  "port": {
+    "available": true,
+    "branches_hit": 0,
+    "branches_total": 0,
+    "command": "go test -coverprofile=cover.out ./...",
+    "hit": 311,
+    "tool": "go version go1.27.1 darwin/arm64 test -coverprofile",
+    "total": 356,
+    "unit": "statements",
+    "unreached": [
+      {
+        "end_line": 21,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 20
+      },
+      {
+        "end_line": 22,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 22
+      },
+      {
+        "end_line": 25,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 24
+      },
+      {
+        "end_line": 26,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 26
+      },
+      {
+        "end_line": 30,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 28
+      },
+      {
+        "end_line": 32,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 31
+      },
+      {
+        "end_line": 33,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 33
+      },
+      {
+        "end_line": 34,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 34
+      },
+      {
+        "end_line": 37,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 37
+      },
+      {
+        "end_line": 39,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 38
+      },
+      {
+        "end_line": 41,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/bench/main.go",
+        "line": 41
+      },
+      {
+        "end_line": 25,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 23
+      },
+      {
+        "end_line": 27,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 26
+      },
+      {
+        "end_line": 31,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 28
+      },
+      {
+        "end_line": 32,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 32
+      },
+      {
+        "end_line": 34,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 33
+      },
+      {
+        "end_line": 48,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 47
+      },
+      {
+        "end_line": 60,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 60
+      },
+      {
+        "end_line": 68,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 68
+      },
+      {
+        "end_line": 70,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 69
+      },
+      {
+        "end_line": 71,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/cmd/adapter/main.go",
+        "line": 71
+      },
+      {
+        "end_line": 23,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/call.go",
+        "line": 22
+      },
+      {
+        "end_line": 36,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/decimal.go",
+        "line": 35
+      },
+      {
+        "end_line": 52,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/decimal.go",
+        "line": 51
+      },
+      {
+        "end_line": 45,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/py.go",
+        "line": 45
+      },
+      {
+        "end_line": 103,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/py.go",
+        "line": 102
+      },
+      {
+        "end_line": 81,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 80
+      },
+      {
+        "end_line": 89,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 89
+      },
+      {
+        "end_line": 197,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 196
+      },
+      {
+        "end_line": 210,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 209
+      },
+      {
+        "end_line": 265,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 264
+      },
+      {
+        "end_line": 272,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 271
+      },
+      {
+        "end_line": 316,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 316
+      },
+      {
+        "end_line": 318,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 317
+      },
+      {
+        "end_line": 319,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-timeparse-go/timeparse/timeparse.go",
+        "line": 319
+      }
+    ],
+    "why_not": ""
+  }
+}

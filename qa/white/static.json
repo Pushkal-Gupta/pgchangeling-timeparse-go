@@ -1,0 +1,12 @@
+{
+  "commands": [
+    "go vet ./...",
+    "staticcheck -f json -checks all ./..."
+  ],
+  "findings": [],
+  "language": "go",
+  "tools": {
+    "go vet": "go version go1.27.1 darwin/arm64",
+    "staticcheck": "staticcheck 2026.2.2 (0.8.2)"
+  }
+}

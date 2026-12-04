@@ -1,0 +1,26 @@
+{
+  "loops": [
+    {
+      "classes": {
+        "0": false,
+        "1": true,
+        "2": true,
+        "many": true
+      },
+      "entries": 24241,
+      "id": "pytimeparse.timeparse:timeparse@L168",
+      "infeasible": {},
+      "kind": "for",
+      "line": 168,
+      "max": 5
+    }
+  ],
+  "unreached": [
+    {
+      "id": "pytimeparse.timeparse:timeparse@L168:0",
+      "iterations": "0",
+      "loop": "pytimeparse.timeparse:timeparse@L168",
+      "reason": "Infeasible: COMPILED_TIMEFORMATS is a module constant holding five patterns, so the loop always runs at least once."
+    }
+  ]
+}

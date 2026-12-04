@@ -1,0 +1,231 @@
+{
+  "decisions": [
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "pytimeparse.timeparse:timeparse@L165d0",
+      "line": 165,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "match is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "pytimeparse.timeparse:timeparse@L166d1",
+      "line": 166,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "match.groupdict()['sign'] == '-'"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "pytimeparse.timeparse:timeparse@L170d2",
+      "line": 170,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "match and match.group(0).strip()"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "pytimeparse.timeparse:timeparse@L172d3",
+      "line": 172,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "granularity == 'minutes'"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "pytimeparse.timeparse:timeparse@L176d4",
+      "line": 176,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "all((v.isdigit() for v in list(mdict.values()) if v))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "pytimeparse.timeparse:timeparse@L176d5",
+      "line": 176,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "v"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 6,
+      "id": "pytimeparse.timeparse:timeparse@L181d6",
+      "line": 181,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "v is not None"
+    },
+    {
+      "combinations": [
+        "FFF",
+        "FFT",
+        "FT-",
+        "T--"
+      ],
+      "conditions": 3,
+      "decision": 7,
+      "id": "pytimeparse.timeparse:timeparse@L186d7",
+      "line": 186,
+      "missing": [
+        "T--"
+      ],
+      "required": true,
+      "seen": [
+        "FFF",
+        "FFT",
+        "FT-"
+      ],
+      "text": "'secs' not in mdict or mdict['secs'] is None or mdict['secs'].isdigit()"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 8,
+      "id": "pytimeparse.timeparse:timeparse@L199d8",
+      "line": 199,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "k != 'secs' and v is not None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 9,
+      "id": "pytimeparse.timeparse:timeparse@L203d9",
+      "line": 203,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "mdict['secs']"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 10,
+      "id": "pytimeparse.timeparse:timeparse@L211d10",
+      "line": 211,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "v is not None"
+    },
+    {
+      "combinations": [],
+      "conditions": 10,
+      "decision": 0,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0",
+      "line": 109,
+      "missing": [],
+      "required": false,
+      "seen": [
+        "F---------",
+        "TF--------",
+        "TTT-T-T-F-",
+        "TTT-T-T-TT"
+      ],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)"
+    }
+  ],
+  "unreached": [
+    {
+      "decision": "match is not None",
+      "id": "pytimeparse.timeparse:timeparse@L165d0:F",
+      "reason": "Infeasible: COMPILED_SIGN is \\s*(?P<sign>[+-])?\\s*(?P<unsigned>.*)$ compiled with re.S, which matches every string, so the assert never fails.",
+      "vector": "F"
+    },
+    {
+      "decision": "'secs' not in mdict or mdict['secs'] is None or mdict['secs'].isdigit()",
+      "id": "pytimeparse.timeparse:timeparse@L186d7:T--",
+      "reason": "Infeasible: 'secs' is missing from mdict only after _interpret_as_minutes popped it, which happens only when sval has no '.', and then every field is all digits, so the first branch (all fields isdigit) has already returned. LOG.md shows the same reading.",
+      "vector": "T--"
+    }
+  ]
+}

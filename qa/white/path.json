@@ -1,0 +1,66 @@
+{
+  "functions": [
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L163 -> L165 -> L166 -> L167 -> L168 -> L169 -> L170 -> L171 -> L172 -> L174 -> L176 -> L177 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L163 -> L165 -> L166 -> L167 -> L168 -> L218 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L163 -> L165 -> L166 -> L167 -> L168 -> L169 -> L170 -> L171 -> L172 -> L174 -> L176 -> L177 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L163 -> L165 -> L166 -> L167 -> L168 -> L169 -> L170 -> L171 -> L172 -> L174 -> L176 -> L185 -> L207 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L163 -> L165 -> L166 -> L167 -> L168 -> L169 -> L170 -> L171 -> L172 -> L174 -> L176 -> L185 -> L191 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L163 -> L165 -> L166 -> L167 -> L168 -> L169 -> L170 -> L171 -> L172 -> L173 -> L174 -> L176 -> L177 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L163 -> L165 -> L166 -> L167 -> L168 -> L218 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 24677,
+      "complexity": 7,
+      "target": "pytimeparse.timeparse:timeparse",
+      "unmapped_calls": 438
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L108 -> L118 -> L119 -> L120 -> L121 -> L122 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L108 -> L122 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3161,
+      "complexity": 2,
+      "target": "pytimeparse.timeparse:_interpret_as_minutes",
+      "unmapped_calls": 0
+    }
+  ],
+  "unreached": []
+}

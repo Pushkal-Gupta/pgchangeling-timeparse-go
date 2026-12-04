@@ -1,0 +1,388 @@
+{
+  "defs": [
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:granularity@entry",
+      "var": "granularity"
+    },
+    {
+      "def": "L169",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L169",
+      "var": "match"
+    },
+    {
+      "def": "L163",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L163",
+      "var": "match"
+    },
+    {
+      "def": "L173",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171",
+      "var": "mdict"
+    },
+    {
+      "def": "L166",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sign@L166",
+      "var": "sign"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sval@entry",
+      "var": "sval"
+    },
+    {
+      "def": "L167",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sval@L167",
+      "var": "sval"
+    },
+    {
+      "def": "L168",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:timefmt@L168",
+      "var": "timefmt"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:mdict@entry",
+      "var": "mdict"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:sval@entry",
+      "var": "sval"
+    }
+  ],
+  "pairs": [
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:granularity@entry->L172->L174",
+      "kind": "p-use",
+      "use": "L172->L174",
+      "var": "granularity"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:granularity@entry->L172->L173",
+      "kind": "p-use",
+      "use": "L172->L173",
+      "var": "granularity"
+    },
+    {
+      "def": "L169",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L169->L170->L168",
+      "kind": "p-use",
+      "use": "L170->L168",
+      "var": "match"
+    },
+    {
+      "def": "L169",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L169->L170->L171",
+      "kind": "p-use",
+      "use": "L170->L171",
+      "var": "match"
+    },
+    {
+      "def": "L169",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L169->L171",
+      "kind": "c-use",
+      "use": "L171",
+      "var": "match"
+    },
+    {
+      "def": "L163",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L163->L167",
+      "kind": "c-use",
+      "use": "L167",
+      "var": "match"
+    },
+    {
+      "def": "L163",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L163->L166",
+      "kind": "c-use",
+      "use": "L166",
+      "var": "match"
+    },
+    {
+      "def": "L163",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:match@L163->L165",
+      "kind": "c-use",
+      "use": "L165",
+      "var": "match"
+    },
+    {
+      "def": "L173",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173->L176->L177",
+      "kind": "p-use",
+      "use": "L176->L177",
+      "var": "mdict"
+    },
+    {
+      "def": "L173",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173->L176->L185",
+      "kind": "p-use",
+      "use": "L176->L185",
+      "var": "mdict"
+    },
+    {
+      "def": "L173",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173->L177",
+      "kind": "c-use",
+      "use": "L177",
+      "var": "mdict"
+    },
+    {
+      "def": "L173",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173->L185->L191",
+      "kind": "p-use",
+      "use": "L185->L191",
+      "var": "mdict"
+    },
+    {
+      "def": "L173",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173->L185->L207",
+      "kind": "p-use",
+      "use": "L185->L207",
+      "var": "mdict"
+    },
+    {
+      "def": "L173",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173->L191",
+      "kind": "c-use",
+      "use": "L191",
+      "var": "mdict"
+    },
+    {
+      "def": "L173",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L173->L207",
+      "kind": "c-use",
+      "use": "L207",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L176->L177",
+      "kind": "p-use",
+      "use": "L176->L177",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L176->L185",
+      "kind": "p-use",
+      "use": "L176->L185",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L177",
+      "kind": "c-use",
+      "use": "L177",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L185->L191",
+      "kind": "p-use",
+      "use": "L185->L191",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L185->L207",
+      "kind": "p-use",
+      "use": "L185->L207",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L191",
+      "kind": "c-use",
+      "use": "L191",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L207",
+      "kind": "c-use",
+      "use": "L207",
+      "var": "mdict"
+    },
+    {
+      "def": "L171",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:mdict@L171->L173",
+      "kind": "c-use",
+      "use": "L173",
+      "var": "mdict"
+    },
+    {
+      "def": "L166",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sign@L166->L177",
+      "kind": "c-use",
+      "use": "L177",
+      "var": "sign"
+    },
+    {
+      "def": "L166",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sign@L166->L191",
+      "kind": "c-use",
+      "use": "L191",
+      "var": "sign"
+    },
+    {
+      "def": "L166",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sign@L166->L207",
+      "kind": "c-use",
+      "use": "L207",
+      "var": "sign"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sval@entry->L163",
+      "kind": "c-use",
+      "use": "L163",
+      "var": "sval"
+    },
+    {
+      "def": "L167",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sval@L167->L173",
+      "kind": "c-use",
+      "use": "L173",
+      "var": "sval"
+    },
+    {
+      "def": "L167",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:sval@L167->L169",
+      "kind": "c-use",
+      "use": "L169",
+      "var": "sval"
+    },
+    {
+      "def": "L168",
+      "hit": true,
+      "id": "pytimeparse.timeparse:timeparse:timefmt@L168->L169",
+      "kind": "c-use",
+      "use": "L169",
+      "var": "timefmt"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:mdict@entry->L122",
+      "kind": "c-use",
+      "use": "L122",
+      "var": "mdict"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:mdict@entry->L108->L122",
+      "kind": "p-use",
+      "use": "L108->L122",
+      "var": "mdict"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:mdict@entry->L108->L118",
+      "kind": "p-use",
+      "use": "L108->L118",
+      "var": "mdict"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:mdict@entry->L120",
+      "kind": "c-use",
+      "use": "L120",
+      "var": "mdict"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:mdict@entry->L119",
+      "kind": "c-use",
+      "use": "L119",
+      "var": "mdict"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:mdict@entry->L118",
+      "kind": "c-use",
+      "use": "L118",
+      "var": "mdict"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:sval@entry->L108->L122",
+      "kind": "p-use",
+      "use": "L108->L122",
+      "var": "sval"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes:sval@entry->L108->L118",
+      "kind": "p-use",
+      "use": "L108->L118",
+      "var": "sval"
+    }
+  ],
+  "unreached": []
+}

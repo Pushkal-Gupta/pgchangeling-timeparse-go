@@ -1,0 +1,6 @@
+/adapter
+/bin/
+*.test
+__pycache__/
+.coverage*
+/qa/work/

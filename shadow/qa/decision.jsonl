@@ -1,0 +1,8 @@
+{"fn":"pytimeparse.timeparse:timeparse","args":[1],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["abc"],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:24","minutes"],"kwargs":{},"result":5040,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:24","seconds"],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1:24",1],"kwargs":{},"result":84,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["1.2 minutes","minutes"],"kwargs":{},"result":72,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":[""],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"pytimeparse.timeparse:timeparse","args":["- 1 minute","seconds"],"kwargs":{},"result":-60,"error":null,"state":null}

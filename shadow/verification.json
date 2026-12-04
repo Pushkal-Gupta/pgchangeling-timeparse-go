@@ -1,0 +1,653 @@
+{
+  "port": "timeparse-go",
+  "upstream": {
+    "package": "pytimeparse",
+    "version": "1.1.10",
+    "commit": "6d26b2a9204c591793077e6f26691f9e068b17ab",
+    "python": "3.14.7",
+    "license": "MIT",
+    "source": "https://github.com/wroberts/pytimeparse/tree/1.1.10"
+  },
+  "toolchain": "go1.27.1",
+  "harness": {
+    "repo": "https://github.com/Pushkal-Gupta/pgchangeling",
+    "commit": "95919aa51911883105b5b36cfaedf37dd817fddb",
+    "note": "measured with the harness at this commit, with its package renamed from shapeshifter to pgchangeling (no other change)"
+  },
+  "comparison": [
+    "go test (timeparse/tape_test.go, cmd/adapter/main_test.go): exact. An int must be an int of the same value (math/big); a float must be a float with the same 64 bits, so -0.0 differs from 0.0.",
+    "The harness replay (pgchangeling replay, and mutate): two ints compare exactly; an int and a float, or two floats, compare with math.isclose(rel_tol=1e-9, abs_tol=1e-12), so an int answered for a float passes and a float off in its last bits passes.",
+    "None must be None (JSON null).",
+    "Exceptions are compared by type name only (TypeError, Overflow), not by message.",
+    "Calls whose arguments or result do not survive JSON were skipped by the recorder and are not on any tape: ints of more than 4,300 digits and infinite floats."
+  ],
+  "tapes": [
+    {
+      "file": "shadow/edge.jsonl",
+      "role": "edge",
+      "sha256": "2781c003e2727034d4b6db82cc9def1c6d8b4df6cc1b7392090dab5d9f29e11e",
+      "calls": 2251,
+      "matched": 2251,
+      "seed": null,
+      "origin": "python fuzz/edge_tape.py shadow/edge.jsonl: hand-picked cases (every Unicode digit block, every Python space character, case-fold variants of unit letters, signs, numbers around int()'s 4,300-digit limit and Decimal's 28 digits, float rounding, one million-digit Overflow, granularity values, line ends), then 9 calls added after the first mutation check (Decimal ties and the carry to 10**28, the 4,300-digit limit with a minus sign, Overflow at adjusted exponent exactly 1,000,000); 16 more calls were skipped by the recorder (9 int results over 4,300 digits, 7 infinite floats). The first 2,242 lines are the earlier edge tape, byte for byte."
+    },
+    {
+      "file": "shadow/holdout.jsonl",
+      "role": "holdout",
+      "sha256": "ac45d80972e1077635130864e6d673c231735cad1ac9df0468cc256d59352c6f",
+      "calls": 20000,
+      "matched": 20000,
+      "seed": 7,
+      "origin": "python fuzz/gen_tape.py shadow/holdout.jsonl 20000 7, recorded after the port matched the suite, random and edge tapes; never used to change the port; recorded again on 2026-12-03 with --coverage, byte for byte the same tape"
+    },
+    {
+      "file": "shadow/random.jsonl",
+      "role": "random",
+      "sha256": "ccb2f0d5d8310cc2faf55f8b13ca8a261fa7f3eab6c74de63f5d172e2ca628b4",
+      "calls": 5000,
+      "matched": 5000,
+      "seed": 20261203,
+      "origin": "python fuzz/gen_tape.py shadow/random.jsonl 5000 20261203; recorded again on 2026-12-03 with --coverage, byte for byte the same tape"
+    },
+    {
+      "file": "shadow/suite.jsonl",
+      "role": "suite",
+      "sha256": "02b72ce4f3f32c3fb6cb6819d9c4f3d2348acdfc975fdfe0efa73dd72e91dfb5",
+      "calls": 233,
+      "matched": 233,
+      "seed": null,
+      "origin": "pytimeparse 1.1.10's own tests (pytimeparse/tests, 62 tests) and the doctests of timeparse.py, run under pytest inside python -m pgoblin.shapeshift with targets pytimeparse.timeparse:timeparse and pytimeparse:parse; recorded again on 2026-12-03 with python -m pgchangeling (same targets, --coverage), byte for byte the same tape"
+    }
+  ],
+  "coverage": {
+    "tool": "coverage.py 7.18.0 --branch",
+    "scope": [
+      "pytimeparse/__init__.py",
+      "pytimeparse/timeparse.py"
+    ],
+    "lines": [
+      53,
+      57
+    ],
+    "branches": [
+      12,
+      12
+    ],
+    "by_tape": {
+      "edge": {
+        "lines": [
+          53,
+          57
+        ],
+        "branches": [
+          12,
+          12
+        ]
+      },
+      "holdout": {
+        "lines": [
+          53,
+          57
+        ],
+        "branches": [
+          12,
+          12
+        ]
+      },
+      "random": {
+        "lines": [
+          53,
+          57
+        ],
+        "branches": [
+          12,
+          12
+        ]
+      },
+      "suite": {
+        "lines": [
+          51,
+          57
+        ],
+        "branches": [
+          12,
+          12
+        ]
+      }
+    },
+    "missed": [
+      "Scope: pytimeparse/__init__.py and pytimeparse/timeparse.py. The recorder measures the whole pytimeparse package; fuzz/coverage_scope.py drops pytimeparse/tests and recounts.",
+      "pytimeparse/__init__.py lines 19 to 22 never run: the except clauses around reading the VERSION file at import.",
+      "The suite tape never reaches the except (ValueError, InvalidOperation) handler (timeparse.py lines 214 and 217): no test has a malformed number such as '1.2.3 m'. The other tapes do.",
+      "coverage.py measures lines and branches of the Python code, not which alternatives inside the regular expressions were used.",
+      "Each tape was recorded again with --coverage into a scratch directory; every re-recorded tape was byte for byte the committed one."
+    ]
+  },
+  "faults": [
+    {
+      "change": "Decimal precision 29 digits instead of 28 (timeparse/decimal.go decPrec)",
+      "caught_by": [
+        "random",
+        "holdout",
+        "edge"
+      ],
+      "calls_failed": 445,
+      "note": "counted with go test on the 2,242-call edge tape, before the 9 calls added after the mutation check"
+    },
+    {
+      "change": "Float sum() without Neumaier compensation (timeparse/py.go pySum)",
+      "caught_by": [
+        "random",
+        "holdout",
+        "edge"
+      ],
+      "calls_failed": 216,
+      "note": "counted with go test on the 2,242-call edge tape, before the 9 calls added after the mutation check"
+    },
+    {
+      "change": "int() without the 4,300-digit limit (timeparse/timeparse.go pyInt)",
+      "caught_by": [
+        "edge"
+      ],
+      "calls_failed": 14,
+      "note": "counted with go test on the 2,242-call edge tape, before the 9 calls added after the mutation check"
+    }
+  ],
+  "divergences": [],
+  "benchmark": {
+    "in_process": "100,000 timeparse calls on the 1,000 strings of bench/inputs.json, best of five, three runs: Python 3.14.7 with pytimeparse 1.1.10 274.2 to 318.6 ms; Go 1.27.1 port 183.8 to 232.1 ms",
+    "replay_overhead": "harness replay of the 20,000-call holdout tape through cmd/adapter (uv run goblin shapeshift replay, wall time including start-up): 2.24 to 3.02 s over three runs; the same 20,000 calls replayed in process by go test: 0.11 to 0.12 s",
+    "machine": "Apple M5 Max, macOS, arm64"
+  },
+  "reproduce": "./verify.sh",
+  "verified": "2026-12-03",
+  "mutation": {
+    "tool": "pgchangeling mutate",
+    "driven_by": "tape replay only",
+    "mutants": 416,
+    "killed": 278,
+    "survived": 90,
+    "unviable": 47,
+    "timeout": 1,
+    "score": 0.7554,
+    "by_tape": {
+      "shadow/edge.jsonl": 270,
+      "shadow/holdout.jsonl": 256,
+      "shadow/random.jsonl": 255,
+      "shadow/suite.jsonl": 187
+    },
+    "operators": [
+      "arithmetic",
+      "boolean",
+      "integer",
+      "logical",
+      "not",
+      "relational"
+    ],
+    "survivors": [
+      {
+        "where": "timeparse/call.go:10",
+        "change": "'true' -> 'false'",
+        "why": "port-only: drops the bare name 'timeparse', which the port accepts for Go callers; the original has no function by that name, so no tape can record a call to it"
+      },
+      {
+        "where": "timeparse/call.go:11",
+        "change": "'true' -> 'false'",
+        "why": "port-only: drops the bare name 'parse'; as above, the original has no such name to record"
+      },
+      {
+        "where": "timeparse/decimal.go:18",
+        "change": "'999999' -> '999998'",
+        "why": "unrecordable: Emax one lower overflows where Python returns an int of about a million digits, which the recorder cannot write as JSON, so no recorded call can tell"
+      },
+      {
+        "where": "timeparse/decimal.go:30",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: a second dot or an empty number also fails big.Int.SetString on the next line, so parseDecimal still answers false"
+      },
+      {
+        "where": "timeparse/decimal.go:35",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: unreachable: the patterns only capture digits and dots, and the line above has removed the dots, so SetString never fails here"
+      },
+      {
+        "where": "timeparse/decimal.go:42",
+        "change": "'1' -> '2'",
+        "why": "equivalent: numDigits(0) is only compared with 28 and only used for a non-zero coefficient in the overflow check; 1, 2 and 0 give the same answers"
+      },
+      {
+        "where": "timeparse/decimal.go:42",
+        "change": "'1' -> '0'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/decimal.go:45",
+        "change": "'1' -> '0'",
+        "why": "equivalent: the estimate one lower is corrected by the d + 1 branch, so numDigits still returns the right count"
+      },
+      {
+        "where": "timeparse/decimal.go:47",
+        "change": "'<' -> '<='",
+        "why": "equivalent: differs only for an exact power of ten, where it counts one digit fewer; the value kept is the same (10**28 is not rounded, which loses nothing), and only the Emax check at about a million digits could see it"
+      },
+      {
+        "where": "timeparse/decimal.go:47",
+        "change": "'0' -> '1'",
+        "why": "equivalent: the same as '<' -> '<=' above"
+      },
+      {
+        "where": "timeparse/decimal.go:50",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: unreachable branch: the bit-length estimate is never below the true digit count, so the + 1 correction never applies"
+      },
+      {
+        "where": "timeparse/decimal.go:50",
+        "change": "'0' -> '1'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/decimal.go:51",
+        "change": "'+' -> '-'",
+        "why": "equivalent: in the branch that is never taken (see line 50)"
+      },
+      {
+        "where": "timeparse/decimal.go:51",
+        "change": "'1' -> '2'",
+        "why": "equivalent: in the branch that is never taken"
+      },
+      {
+        "where": "timeparse/decimal.go:51",
+        "change": "'1' -> '0'",
+        "why": "equivalent: in the branch that is never taken"
+      },
+      {
+        "where": "timeparse/decimal.go:60",
+        "change": "'>' -> '>='",
+        "why": "equivalent: rounding a 28-digit coefficient to 28 digits drops nothing"
+      },
+      {
+        "where": "timeparse/decimal.go:73",
+        "change": "'-' -> '+'",
+        "why": "unrecordable: overflows two exponents early, where Python returns an int of about a million digits that the recorder cannot write"
+      },
+      {
+        "where": "timeparse/decimal.go:73",
+        "change": "'1' -> '0'",
+        "why": "unrecordable: overflows one exponent early; Python's answer there cannot be recorded (see line 18)"
+      },
+      {
+        "where": "timeparse/decimal.go:73",
+        "change": "'>' -> '>='",
+        "why": "unrecordable: overflows one exponent early; Python's answer there cannot be recorded"
+      },
+      {
+        "where": "timeparse/decimal.go:80",
+        "change": "'+' -> '-'",
+        "why": "equivalent: the other factor is always a multiplier with exponent 0"
+      },
+      {
+        "where": "timeparse/decimal.go:85",
+        "change": "'>' -> '>='",
+        "why": "equivalent: with equal exponents the two operands are only swapped, and addition commutes"
+      },
+      {
+        "where": "timeparse/decimal.go:94",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: at exponent 0 the other branch divides by 10**0, the same integer"
+      },
+      {
+        "where": "timeparse/decimal.go:94",
+        "change": "'0' -> '1'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/py.go:21",
+        "change": "'+' -> '-'",
+        "why": "equivalent: translate only runs on pytimeparse's fixed patterns, where no backslash is the last character"
+      },
+      {
+        "where": "timeparse/py.go:21",
+        "change": "'1' -> '2'",
+        "why": "equivalent: as above: no backslash is among the last two characters of a pattern"
+      },
+      {
+        "where": "timeparse/py.go:21",
+        "change": "'1' -> '0'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/py.go:21",
+        "change": "'<' -> '<='",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/py.go:42",
+        "change": "'<=' -> '<'",
+        "why": "equivalent: no unit or pattern letter outside a group name is 'z'"
+      },
+      {
+        "where": "timeparse/py.go:70",
+        "change": "'0' -> '1'",
+        "why": "equivalent: the branch is for one-rune ranges, where r[0] equals r[1]"
+      },
+      {
+        "where": "timeparse/py.go:91",
+        "change": "'<' -> '<='",
+        "why": "equivalent: U+0080 is not a decimal digit either way"
+      },
+      {
+        "where": "timeparse/py.go:91",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: digitValue only sees text the patterns captured as digits and dots, so a non-ASCII rune here is always a digit"
+      },
+      {
+        "where": "timeparse/py.go:92",
+        "change": "'0' -> '1'",
+        "why": "equivalent: the value is ignored when the second result is false"
+      },
+      {
+        "where": "timeparse/py.go:102",
+        "change": "'0' -> '1'",
+        "why": "equivalent: unreachable: the float path always has the seconds term"
+      },
+      {
+        "where": "timeparse/py.go:106",
+        "change": "'+' -> '-'",
+        "why": "exact-only: changes only the compensation term, so results move by a last bit or two, inside the replay's tolerance (relative 1e-9); go test, which compares the 64 bits, kills it"
+      },
+      {
+        "where": "timeparse/py.go:107",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: when |f| equals |x| both formulas give the same compensation (0)"
+      },
+      {
+        "where": "timeparse/py.go:114",
+        "change": "'!=' -> '=='",
+        "why": "exact-only: drops the compensation: a last-bit change the replay tolerates and go test kills"
+      },
+      {
+        "where": "timeparse/py.go:114",
+        "change": "'0' -> '1'",
+        "why": "exact-only: as above"
+      },
+      {
+        "where": "timeparse/py.go:114",
+        "change": "'&&' -> '||'",
+        "why": "exact-only: adds a non-finite or zero compensation: a last-bit change, or none; go test kills it"
+      },
+      {
+        "where": "timeparse/py.go:114",
+        "change": "removed '!'",
+        "why": "exact-only: skips the compensation when it is finite: a last-bit change; go test kills it"
+      },
+      {
+        "where": "timeparse/py.go:114",
+        "change": "'0' -> '1'",
+        "why": "unrecordable: math.IsInf(c, 1) instead of IsInf(c, 0) adds a compensation of minus infinity; that only happens when the sum overflows, and an infinite result cannot be recorded (go test does not catch it either)"
+      },
+      {
+        "where": "timeparse/py.go:114",
+        "change": "'&&' -> '||'",
+        "why": "exact-only: adds a non-finite or zero compensation: a last-bit change, or none; go test kills it"
+      },
+      {
+        "where": "timeparse/py.go:114",
+        "change": "removed '!'",
+        "why": "exact-only: skips the compensation when it is finite: a last-bit change; go test kills it"
+      },
+      {
+        "where": "timeparse/py.go:126",
+        "change": "'1' -> '2'",
+        "why": "equivalent: math.IsInf only looks at the sign of its second argument"
+      },
+      {
+        "where": "timeparse/py.go:126",
+        "change": "'1' -> '0'",
+        "why": "exact-only: prints minus infinity as 'inf'; the adapter answers infinities before it calls floatRepr, so no replay sees it, and repr_test.go kills it"
+      },
+      {
+        "where": "timeparse/py.go:128",
+        "change": "'1' -> '2'",
+        "why": "equivalent: math.IsInf only looks at the sign of its second argument"
+      },
+      {
+        "where": "timeparse/py.go:128",
+        "change": "'1' -> '0'",
+        "why": "equivalent: unreachable: the case above already took every infinity"
+      },
+      {
+        "where": "timeparse/py.go:131",
+        "change": "'1' -> '2'",
+        "why": "equivalent: any negative precision asks strconv for the shortest digits"
+      },
+      {
+        "where": "timeparse/py.go:136",
+        "change": "'1' -> '2'",
+        "why": "equivalent: the mantissa has one dot"
+      },
+      {
+        "where": "timeparse/py.go:141",
+        "change": "'<' -> '<='",
+        "why": "exact-only: moves where repr() switches to an exponent; the JSON text changes but the number it denotes does not, so the replay passes; repr_test.go kills it"
+      },
+      {
+        "where": "timeparse/py.go:141",
+        "change": "'4' -> '5'",
+        "why": "exact-only: as above"
+      },
+      {
+        "where": "timeparse/py.go:141",
+        "change": "'4' -> '3'",
+        "why": "exact-only: as above"
+      },
+      {
+        "where": "timeparse/py.go:141",
+        "change": "'||' -> '&&'",
+        "why": "exact-only: as above"
+      },
+      {
+        "where": "timeparse/py.go:141",
+        "change": "'>=' -> '>'",
+        "why": "exact-only: as above"
+      },
+      {
+        "where": "timeparse/py.go:141",
+        "change": "'16' -> '17'",
+        "why": "exact-only: as above"
+      },
+      {
+        "where": "timeparse/py.go:141",
+        "change": "'16' -> '15'",
+        "why": "exact-only: as above"
+      },
+      {
+        "where": "timeparse/py.go:147",
+        "change": "'<' -> '<='",
+        "why": "equivalent: the exponent branch never sees exponent 0"
+      },
+      {
+        "where": "timeparse/py.go:147",
+        "change": "'0' -> '1'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/timeparse.go:135",
+        "change": "'<' -> '<='",
+        "why": "equivalent: sign is only ever 1 or -1"
+      },
+      {
+        "where": "timeparse/timeparse.go:135",
+        "change": "'0' -> '1'",
+        "why": "equivalent: sign is only ever 1 or -1"
+      },
+      {
+        "where": "timeparse/timeparse.go:150",
+        "change": "'1' -> '2'",
+        "why": "equivalent: only the sign of sign is used"
+      },
+      {
+        "where": "timeparse/timeparse.go:150",
+        "change": "'1' -> '0'",
+        "why": "equivalent: only sign < 0 is tested, and 0 is not below 0 either"
+      },
+      {
+        "where": "timeparse/timeparse.go:153",
+        "change": "'1' -> '2'",
+        "why": "equivalent: only sign < 0 is tested"
+      },
+      {
+        "where": "timeparse/timeparse.go:174",
+        "change": "'1' -> '2'",
+        "why": "equivalent: callers only test the index against 0"
+      },
+      {
+        "where": "timeparse/timeparse.go:185",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: a string with exactly one colon and a minutes field can only match the m:ss pattern, which has no hours, days or weeks, so those three tests never decide"
+      },
+      {
+        "where": "timeparse/timeparse.go:185",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: a string with exactly one colon and a minutes field can only match the m:ss pattern, which has no hours, days or weeks, so those three tests never decide"
+      },
+      {
+        "where": "timeparse/timeparse.go:191",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: in the m:ss pattern the seconds field is second, never at index 0"
+      },
+      {
+        "where": "timeparse/timeparse.go:191",
+        "change": "'0' -> '1'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/timeparse.go:195",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: the m:ss pattern has no hours field, so the lookup is -1 either way"
+      },
+      {
+        "where": "timeparse/timeparse.go:195",
+        "change": "'0' -> '1'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/timeparse.go:201",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: the seconds field is at index 1 here, never 0"
+      },
+      {
+        "where": "timeparse/timeparse.go:201",
+        "change": "'0' -> '1'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/timeparse.go:209",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: isDigits never sees an empty string: every captured field has at least one character"
+      },
+      {
+        "where": "timeparse/timeparse.go:256",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: the caller returns the error before it looks at ok"
+      },
+      {
+        "where": "timeparse/timeparse.go:264",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: the caller returns the error before it looks at ok"
+      },
+      {
+        "where": "timeparse/timeparse.go:268",
+        "change": "'<' -> '<='",
+        "why": "equivalent: the Decimal path never has the seconds field at index 0: the only pattern where it is first (:ss) has no other field"
+      },
+      {
+        "where": "timeparse/timeparse.go:268",
+        "change": "'0' -> '1'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/timeparse.go:271",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: unreachable, as the comment above it says"
+      },
+      {
+        "where": "timeparse/timeparse.go:311",
+        "change": "'1' -> '2'",
+        "why": "equivalent: strconv.ParseFloat refuses two dots and a lone dot too"
+      },
+      {
+        "where": "timeparse/timeparse.go:311",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/timeparse.go:312",
+        "change": "'0' -> '1'",
+        "why": "equivalent: the value is ignored when the second result is false"
+      },
+      {
+        "where": "timeparse/timeparse.go:314",
+        "change": "'64' -> '65'",
+        "why": "equivalent: ParseFloat treats every bit size other than 32 as 64"
+      },
+      {
+        "where": "timeparse/timeparse.go:314",
+        "change": "'64' -> '63'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "timeparse/timeparse.go:316",
+        "change": "'&&' -> '||'",
+        "why": "equivalent: ParseFloat's error is always a *NumError, so ok is always true"
+      },
+      {
+        "where": "timeparse/timeparse.go:316",
+        "change": "'==' -> '!='",
+        "why": "unrecordable: turns an overflow to infinity into a skipped pattern (None); Python's answer, an infinite float, is one the recorder cannot write"
+      },
+      {
+        "where": "timeparse/timeparse.go:317",
+        "change": "'true' -> 'false'",
+        "why": "unrecordable: as above: only an infinite result changes"
+      },
+      {
+        "where": "timeparse/timeparse.go:319",
+        "change": "'0' -> '1'",
+        "why": "equivalent: the value is ignored when the second result is false"
+      },
+      {
+        "where": "timeparse/timeparse.go:319",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: unreachable: the dot checks above leave ParseFloat only overflow to report"
+      },
+      {
+        "where": "timeparse/timeparse.go:326",
+        "change": "'true' -> 'false'",
+        "why": "equivalent: always takes the slow path, which gives the same text"
+      },
+      {
+        "where": "timeparse/timeparse.go:327",
+        "change": "'0' -> '1'",
+        "why": "equivalent: a non-ASCII rune is at least two bytes, all 0x80 or above, so starting at the second byte still finds it"
+      },
+      {
+        "where": "timeparse/timeparse.go:328",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: a non-ASCII rune has a lead byte of 0xC2 or above"
+      }
+    ],
+    "mutated": "timeparse/*.go except *_test.go and the generated timeparse/unicode_tables.go; -j 12, timeout 30 s per answer",
+    "before": {
+      "edge_calls": 2242,
+      "mutants": 416,
+      "killed": 265,
+      "survived": 103,
+      "unviable": 47,
+      "timeout": 1,
+      "score": 0.7201,
+      "wall": "5 min 12 s"
+    },
+    "wall": "5 min 40 s on an Apple M5 Max shared with other jobs (load average 30 to 70)",
+    "survivors_reviewed": "all 90 survivors (and the 13 killed by the new edge calls) were classified by hand: 66 equivalent, 15 caught only by go test's exact comparison or repr_test.go (each checked by applying it and running go test), 7 need a call the recorder cannot write, 2 are names only the port accepts"
+  }
+}

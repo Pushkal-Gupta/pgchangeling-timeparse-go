@@ -1,0 +1,438 @@
+{
+  "conditions": [
+    {
+      "condition": "match is not None",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:timeparse@L165d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 165,
+      "pair": [],
+      "text": "match is not None",
+      "true": true
+    },
+    {
+      "condition": "match.groupdict()['sign'] == '-'",
+      "decision": 1,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L166d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 166,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "match.groupdict()['sign'] == '-'",
+      "true": true
+    },
+    {
+      "condition": "match",
+      "decision": 2,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L170d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 170,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "match and match.group(0).strip()",
+      "true": true
+    },
+    {
+      "condition": "match.group(0).strip()",
+      "decision": 2,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L170d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 170,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "match and match.group(0).strip()",
+      "true": true
+    },
+    {
+      "condition": "granularity == 'minutes'",
+      "decision": 3,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L172d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 172,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "granularity == 'minutes'",
+      "true": true
+    },
+    {
+      "condition": "all((v.isdigit() for v in list(mdict.values()) if v))",
+      "decision": 4,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L176d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 176,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "all((v.isdigit() for v in list(mdict.values()) if v))",
+      "true": true
+    },
+    {
+      "condition": "v",
+      "decision": 5,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L176d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 176,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "v",
+      "true": true
+    },
+    {
+      "condition": "v is not None",
+      "decision": 6,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L181d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 181,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "v is not None",
+      "true": true
+    },
+    {
+      "condition": "'secs' not in mdict",
+      "decision": 7,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L186d7c0",
+      "index": 0,
+      "kind": "",
+      "line": 186,
+      "pair": [],
+      "text": "'secs' not in mdict or mdict['secs'] is None or mdict['secs'].isdigit()",
+      "true": false
+    },
+    {
+      "condition": "mdict['secs'] is None",
+      "decision": 7,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L186d7c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 186,
+      "pair": [
+        "FFF",
+        "FT-"
+      ],
+      "text": "'secs' not in mdict or mdict['secs'] is None or mdict['secs'].isdigit()",
+      "true": true
+    },
+    {
+      "condition": "mdict['secs'].isdigit()",
+      "decision": 7,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L186d7c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 186,
+      "pair": [
+        "FFF",
+        "FFT"
+      ],
+      "text": "'secs' not in mdict or mdict['secs'] is None or mdict['secs'].isdigit()",
+      "true": true
+    },
+    {
+      "condition": "k != 'secs'",
+      "decision": 8,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L199d8c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 199,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "k != 'secs' and v is not None",
+      "true": true
+    },
+    {
+      "condition": "v is not None",
+      "decision": 8,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L199d8c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 199,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "k != 'secs' and v is not None",
+      "true": true
+    },
+    {
+      "condition": "mdict['secs']",
+      "decision": 9,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L203d9c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 203,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "mdict['secs']",
+      "true": true
+    },
+    {
+      "condition": "v is not None",
+      "decision": 10,
+      "false": true,
+      "id": "pytimeparse.timeparse:timeparse@L211d10c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 211,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "v is not None",
+      "true": true
+    },
+    {
+      "condition": "sval.count(':') == 1",
+      "decision": 0,
+      "false": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 109,
+      "pair": [
+        "TTT-T-T-TT",
+        "F---------"
+      ],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": true
+    },
+    {
+      "condition": "'.' not in sval",
+      "decision": 0,
+      "false": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 109,
+      "pair": [
+        "TTT-T-T-TT",
+        "TF--------"
+      ],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": true
+    },
+    {
+      "condition": "'hours' not in mdict",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c2",
+      "index": 2,
+      "kind": "",
+      "line": 109,
+      "pair": [],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": true
+    },
+    {
+      "condition": "mdict['hours'] is None",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c3",
+      "index": 3,
+      "kind": "",
+      "line": 109,
+      "pair": [],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": false
+    },
+    {
+      "condition": "'days' not in mdict",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c4",
+      "index": 4,
+      "kind": "",
+      "line": 109,
+      "pair": [],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": true
+    },
+    {
+      "condition": "mdict['days'] is None",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c5",
+      "index": 5,
+      "kind": "",
+      "line": 109,
+      "pair": [],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": false
+    },
+    {
+      "condition": "'weeks' not in mdict",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c6",
+      "index": 6,
+      "kind": "",
+      "line": 109,
+      "pair": [],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": true
+    },
+    {
+      "condition": "mdict['weeks'] is None",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c7",
+      "index": 7,
+      "kind": "",
+      "line": 109,
+      "pair": [],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": false
+    },
+    {
+      "condition": "'mins' in mdict",
+      "decision": 0,
+      "false": true,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c8",
+      "index": 8,
+      "kind": "unique-cause",
+      "line": 109,
+      "pair": [
+        "TTT-T-T-TT",
+        "TTT-T-T-F-"
+      ],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": true
+    },
+    {
+      "condition": "mdict['mins'] is not None",
+      "decision": 0,
+      "false": false,
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c9",
+      "index": 9,
+      "kind": "",
+      "line": 109,
+      "pair": [],
+      "text": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "true": true
+    }
+  ],
+  "unreached": [
+    {
+      "condition": "match is not None",
+      "decision": "match is not None",
+      "id": "pytimeparse.timeparse:timeparse@L165d0c0:false",
+      "line": 165,
+      "reason": "Infeasible: COMPILED_SIGN is \\s*(?P<sign>[+-])?\\s*(?P<unsigned>.*)$ compiled with re.S, which matches every string, so the assert never fails."
+    },
+    {
+      "condition": "'secs' not in mdict",
+      "decision": "'secs' not in mdict or mdict['secs'] is None or mdict['secs'].isdigit()",
+      "id": "pytimeparse.timeparse:timeparse@L186d7c0:true",
+      "line": 186,
+      "reason": "Infeasible: 'secs' is missing from mdict only after _interpret_as_minutes popped it, which happens only when sval has no '.', and then every field is all digits, so the first branch (all fields isdigit) has already returned. LOG.md shows the same reading."
+    },
+    {
+      "condition": "'hours' not in mdict",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c2:false",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'hours' is never in mdict here."
+    },
+    {
+      "condition": "mdict['hours'] is None",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c3:true",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'hours' is never in mdict here."
+    },
+    {
+      "condition": "mdict['hours'] is None",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c3:false",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'hours' is never in mdict here."
+    },
+    {
+      "condition": "'days' not in mdict",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c4:false",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'days' is never in mdict here."
+    },
+    {
+      "condition": "mdict['days'] is None",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c5:true",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'days' is never in mdict here."
+    },
+    {
+      "condition": "mdict['days'] is None",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c5:false",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'days' is never in mdict here."
+    },
+    {
+      "condition": "'weeks' not in mdict",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c6:false",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'weeks' is never in mdict here."
+    },
+    {
+      "condition": "mdict['weeks'] is None",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c7:true",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'weeks' is never in mdict here."
+    },
+    {
+      "condition": "mdict['weeks'] is None",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c7:false",
+      "line": 109,
+      "reason": "Infeasible: this condition is evaluated only when the matched text has exactly one ':' and no '.'. Of the five patterns only MINCLOCK (groups mins, secs) and SECCLOCK (group secs) can match such text; the patterns with hours, days or weeks groups match either no ':' (the unit-word pattern) or at least two (HOURCLOCK, DAYCLOCK). So 'weeks' is never in mdict here."
+    },
+    {
+      "condition": "mdict['mins'] is not None",
+      "decision": "sval.count(':') == 1 and '.' not in sval and ('hours' not in mdict or mdict['hours'] is None) and ('days' not in mdict or mdict['days'] is None) and ('weeks' not in mdict or mdict['weeks'] is None) and ('mins' in mdict and mdict['mins'] is not None)",
+      "id": "pytimeparse.timeparse:_interpret_as_minutes@L109d0c9:false",
+      "line": 109,
+      "reason": "Infeasible: with exactly one ':' and 'mins' in mdict the match is MINCLOCK, whose mins group is \\d{1,2} and not optional, so mdict['mins'] is never None."
+    }
+  ]
+}
