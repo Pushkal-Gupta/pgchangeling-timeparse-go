@@ -534,7 +534,7 @@
       {
         "where": "timeparse/py.go:38",
         "change": "'&&' -> '||'",
-        "decision": "detected: translate never ends at package start-up (a '(' with no later '>' makes i += -1, an endless loop), so the adapter answers no call; checked by building it and sending one call, unanswered after 15 s; counted with the killed in score_without_equivalents"
+        "decision": "detected: translate never ends at package start-up (a '(' with no later '>' makes i += -1, an endless loop), so the adapter answers no call; checked by building it and sending one call, unanswered after 15 s; counted with the killed in reviewed_score"
       }
     ],
     "before": {
