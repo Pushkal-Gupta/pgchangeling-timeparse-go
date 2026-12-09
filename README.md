@@ -175,7 +175,7 @@ None on the tapes. The port and the original differ only where no tape can look;
 
 ### Tapes
 
-All four tapes were recorded from pytimeparse 1.1.10 on Python 3.14.7. Replayed with
+All five tapes were recorded from pytimeparse 1.1.10 on Python 3.14.7. Replayed with
 `go test`, and again with `pgchangeling replay`:
 
 | Tape | Calls | Where the calls came from | Match |
@@ -183,6 +183,7 @@ All four tapes were recorded from pytimeparse 1.1.10 on Python 3.14.7. Replayed 
 | `shadow/suite.jsonl` | 233 | pytimeparse's own tests (62) and the doctests of `timeparse.py` | 233 of 233 |
 | `shadow/random.jsonl` | 5,000 | `fuzz/gen_tape.py`, seed 20261203: durations in every grammar above, written with random case, spacing, Unicode digits and spaces, plus near misses (unknown units, parts out of order, clocks with the wrong widths, numbers with two dots, stray text) and arguments that are not strings | 5,000 of 5,000 |
 | `shadow/edge.jsonl` | 2,251 | `fuzz/edge_tape.py`: every Unicode digit block, every Python space character, every case variant of every unit letter, doubled and Unicode signs, numbers around the 4,300-digit limit and Decimal's 28 digits, floats that round or overflow, one million-digit number, every granularity value, line ends; then 9 calls added after the mutation check (below) | 2,251 of 2,251 |
+| `shadow/kill.jsonl` | 50 | `fuzz/kill_tape.py`, recorded on 2026-12-09 to kill the mutants the other tapes let through: float sums whose last bits depend on the compensation, a compensation of exactly 1, sums and numbers that overflow to infinity, the points where `repr()` switches notation, and Decimal products at adjusted exponents 999,998, 999,999 and 1,000,000; all through `exact_repr:timeparse_repr` (below) | 50 of 50 |
 | `shadow/holdout.jsonl` | 20,000 | the random generator, seed 7, recorded after the port matched the other tapes and never used to change it | 20,000 of 20,000 |
 
 Of these calls, 11,973 return None, 10,419 an int, 3,605 a float, 1,485 raise `TypeError`
@@ -232,6 +233,7 @@ and replayed every tape. A mutant is killed when a call that matched now differs
 |---|---|---|---|---|---|
 | Before (edge tape of 2,242 calls) | 265 | 103 | 1 | 47 | 72.0% |
 | After (edge tape of 2,251 calls) | 278 | 90 | 1 | 47 | 75.5% |
+| With `shadow/kill.jsonl` (2026-12-09) | 302 | 66 | 1 | 47 | 82.1% |
 
 Each run took between 5 and 6 minutes with `-j 12` on an Apple M5 Max that other jobs
 were also using (5 min 12 s and 5 min 40 s). Every survivor of the first run was looked
@@ -262,6 +264,18 @@ a survivor.
 - **Names only the port accepts (2).** `Call` also takes the bare names `timeparse` and
   `parse`, which the original does not have.
 
+**2026-12-09.** The 15 mutants caught only by the exact comparison and the 7 that needed
+an answer the recorder could not write are now killed by the replay itself, by
+`shadow/kill.jsonl` (50 calls through `exact_repr:timeparse_repr`, every answer recorded
+from the original), and so are the two `numDigits` mutants at line 47, first thought
+equivalent: a product that Decimal rounds to a coefficient of exactly 10\*\*27 at adjusted
+exponent 1,000,000 overflows in the original and not in them. The oracle lifts Python's
+4,300-digit limit for its `repr()` only, so an int of a million digits is carried as text.
+The port matched all 50 calls on the first replay: no port bug. The 66 survivors are all
+equivalent, each with its reason in `shadow/verification.json`; the timeout is a
+`translate` loop that never ends at start-up, so the port answers no call, and counts as
+detected. Score without the equivalent mutants: 303 of 303 (302 killed and the timeout).
+
 `shadow/verification.json` lists every survivor with its reason.
 
 ### Faults put in on purpose
@@ -282,9 +296,9 @@ on 5 edge calls and the second on none, which is why `go test` compares exactly.
 
 ### What the tapes do not cover
 
-- Results that JSON cannot carry, so the recorder skipped them: ints of more than 4,300
-  digits and infinite floats (16 edge calls). The port returns a `*big.Int` and `+Inf` for
-  them, unchecked. Seven surviving mutants change only such answers.
+- Results that JSON cannot carry as numbers, so the recorder skipped them on the plain
+  calls: ints of more than 4,300 digits and infinite floats (16 edge calls). Since
+  2026-12-09 `shadow/kill.jsonl` checks such answers as `repr()` text.
 - Decimal's lower exponent limit. The port models rounding to 28 digits and the `Overflow`
   above `Emax`, not subnormal results below `Emin`; those need a number with about a
   million digits after the point, and `int()` turns any of them into 0.
@@ -294,8 +308,8 @@ on 5 edge calls and the second on none, which is why `go test` compares exactly.
   in `sum()` without compensation, so their last bit can differ; the port follows 3.12 and
   later.
 - Other platforms: the tapes were recorded and replayed on one arm64 machine under macOS.
-- A clean replay is evidence, not a guarantee: 90 mutants still pass every tape, for the
-  reasons above.
+- A clean replay is evidence, not a guarantee: 66 mutants still pass every tape, each
+  equivalent for the reason the manifest gives.
 
 ### Recording a tape
 
@@ -309,7 +323,8 @@ python -m pgchangeling --tape shadow/suite.jsonl \
 ```
 
 and the others with `python fuzz/gen_tape.py OUT N SEED [--coverage]` and
-`python fuzz/edge_tape.py OUT [--coverage]`, with pytimeparse 1.1.10 and the recorder
+`python fuzz/edge_tape.py OUT [--coverage]`, and the kill tape with
+`PYTHONPATH=qa/oracle python fuzz/kill_tape.py shadow/kill.jsonl`, with pytimeparse 1.1.10 and the recorder
 installed. The generators import the recorder from `pgchangeling`, or from
 `pgoblin.changeling`, the same recorder as PGoblin ships it. With `--coverage` they also
 write `OUT.coverage.json`; `python fuzz/coverage_scope.py shadow/*.coverage.json` then

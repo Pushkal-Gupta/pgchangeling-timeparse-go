@@ -39,6 +39,7 @@ go build -o adapter ./cmd/adapter
 pgchangeling replay shadow/suite.jsonl -- ./adapter
 pgchangeling replay shadow/random.jsonl -- ./adapter
 pgchangeling replay shadow/edge.jsonl -- ./adapter
+pgchangeling replay shadow/kill.jsonl -- ./adapter
 pgchangeling replay shadow/holdout.jsonl -- ./adapter
 ```
 
@@ -53,6 +54,7 @@ check; the README says what that tolerance misses.
 | `shadow/suite.jsonl` | 233 of 233 |
 | `shadow/random.jsonl` | 5,000 of 5,000 |
 | `shadow/edge.jsonl` | 2,251 of 2,251 |
+| `shadow/kill.jsonl` | 50 of 50 |
 | `shadow/holdout.jsonl` | 20,000 of 20,000 |
 
 Every tape matches in full today, and a change must keep it that way. A pull request that

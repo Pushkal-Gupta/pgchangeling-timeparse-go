@@ -80,6 +80,14 @@ func TestAdapterReplaysTapes(t *testing.T) {
 					if w == "" {
 						w = "null"
 					}
+					if strings.HasPrefix(w, `"`) {
+						// exact_repr:timeparse_repr (qa/oracle/exact_repr.py): repr() text,
+						// compared character for character.
+						var ws, gs string
+						ok = json.Unmarshal([]byte(w), &ws) == nil &&
+							json.Unmarshal(res, &gs) == nil && ws == gs
+						break
+					}
 					ok = sameNumber(w, strings.TrimSpace(string(res)))
 				}
 				if !ok {
