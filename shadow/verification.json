@@ -527,7 +527,7 @@
         "why": "equivalent: a non-ASCII rune's bytes are 0x80 only as continuation bytes, which always follow a lead byte of 0xC2 or above that is found first"
       }
     ],
-    "score_without_equivalents": 1.0,
+    "reviewed_score": 1.0,
     "mutated": "timeparse/*.go except *_test.go and the generated timeparse/unicode_tables.go; -j 4, timeout 30 s per answer, build go build -trimpath -buildvcs=false, --artifact adapter",
     "equivalent_note": "66 survivors classified equivalent by hand, each with its reason below (21 no-op, 21 boundary never reached, 14 unreachable code, 8 standard-library semantics, 2 port-only call names); the build-output check marked none (every surviving mutant compiles to a different adapter)",
     "timeouts": [
@@ -548,6 +548,6 @@
       "wall": "13 min 45 s, -j 4, load average 50 to 60"
     },
     "wall": "22 min 39 s with -j 4 on an Apple M5 Max shared with other jobs",
-    "score_without_equivalents_rule": "(killed + timeouts detected) / (mutants - unviable - equivalent) = 303 / 303"
+    "reviewed_score_rule": "(killed + timeouts detected) / (mutants - unviable - equivalent) = 303 / 303"
   }
 }
