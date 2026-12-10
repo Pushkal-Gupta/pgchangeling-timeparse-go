@@ -180,3 +180,12 @@ The earlier run was cut short by a restart; its last verdict was fail, on mutati
 4. **Result.** `qa/run.sh`, full: all 24 techniques pass, verdict pass. Mutation: 436
    mutants, 300 killed, 83 survived (all classified), 51 unviable, 2 timed out; score 78.3%.
    No port bug was found; the new calls matched on the first replay.
+
+## The release gate (2026-12-10)
+
+The README check of `pgchangeling release-check` found 5 stale or missing claims: the
+install line named v0.1.0, the call total and the result counts left out the 50 calls of
+`shadow/kill.jsonl` (27,484 against 27,534), and `OPT` and `OPTSEP`, the two pattern
+helpers pytimeparse exports, were not declared as not ported, nor was the API coverage
+line there. The README was corrected; the install line names v0.1.2, the next tag, because
+the README is part of the module. No source changed.

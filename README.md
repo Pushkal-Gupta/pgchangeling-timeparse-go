@@ -4,7 +4,7 @@
 
 A Go port of `timeparse()` from the Python package
 [pytimeparse](https://pypi.org/project/pytimeparse/) 1.1.10 (tag `1.1.10`, commit
-`6d26b2a`), proved by replaying 27,484 calls recorded from the Python original. It uses
+`6d26b2a`), proved by replaying 27,534 calls recorded from the Python original. It uses
 the Go standard library only. It is a worked example of
 [PGchangeling](https://github.com/Pushkal-Gupta/pgchangeling), the replay tool used by
 [pgremlin](https://pgremlin.com): record what the old code really did, replay it on the
@@ -23,7 +23,7 @@ to TypeScript) and
 The module asks for Go 1.22 (`go.mod`); it was built and tested with Go 1.27.1.
 
 ```sh
-go get github.com/Pushkal-Gupta/pgchangeling-timeparse-go@v0.1.0
+go get github.com/Pushkal-Gupta/pgchangeling-timeparse-go@v0.1.2
 ```
 
 ```go
@@ -64,6 +64,11 @@ These lines are checked by `go test` (`timeparse/example_test.go`).
 - clocks: `m:ss`, `h:mm:ss`, `d:hh:mm:ss`, `d-hh:mm:ss` (Slurm), `:ss`, with fractional
   seconds, and weeks and days written as units before `h:mm:ss`;
 - a leading `+` or `-`, and space anywhere the patterns allow it.
+
+`OPT` and `OPTSEP`, the two helpers pytimeparse builds its patterns with, are not ported as
+public names: the port has them as the private `opt` and `optsep` and builds the same
+pattern text. API coverage: 2 of 4 public callables of the original ported, 2 called by
+name on a tape; not ported: OPT, OPTSEP.
 
 The work is in matching Python where Go behaves differently:
 
@@ -186,8 +191,8 @@ All five tapes were recorded from pytimeparse 1.1.10 on Python 3.14.7. Replayed 
 | `shadow/kill.jsonl` | 50 | `fuzz/kill_tape.py`, recorded on 2026-12-09 to kill the mutants the other tapes let through: float sums whose last bits depend on the compensation, a compensation of exactly 1, sums and numbers that overflow to infinity, the points where `repr()` switches notation, and Decimal products at adjusted exponents 999,998, 999,999 and 1,000,000; all through `exact_repr:timeparse_repr` (below) | 50 of 50 |
 | `shadow/holdout.jsonl` | 20,000 | the random generator, seed 7, recorded after the port matched the other tapes and never used to change it | 20,000 of 20,000 |
 
-Of these calls, 11,973 return None, 10,419 an int, 3,605 a float, 1,485 raise `TypeError`
-and 2 raise `Overflow`. The first 2,242 lines of the edge tape are the earlier edge tape,
+Of these 27,534 calls, 11,973 return None, 10,419 an int, 3,605 a float, 49 a string (the
+`repr()` text the kill tape records), 1,485 raise `TypeError` and 3 raise `Overflow`. The first 2,242 lines of the edge tape are the earlier edge tape,
 byte for byte; the 9 new calls come after them.
 
 ### Comparison rules
