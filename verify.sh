@@ -38,6 +38,7 @@ if [ "${1:-}" = "--pgchangeling" ]; then
         exit 1
     fi
     for tape in shadow/*.jsonl; do
+        [ "$tape" = shadow/ledger.jsonl ] && continue  # the release gate's verdict log, not a tape
         echo "== pgchangeling replay $tape"
         pgchangeling replay "$tape" -- ./adapter
     done

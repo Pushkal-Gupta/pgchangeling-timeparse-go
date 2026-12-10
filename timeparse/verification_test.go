@@ -30,6 +30,7 @@ func TestVerificationRecord(t *testing.T) {
 		t.Fatal(err)
 	}
 	onDisk, _ := filepath.Glob("../shadow/*.jsonl")
+	onDisk = withoutLedger(onDisk)
 	if len(rec.Tapes) != len(onDisk) {
 		t.Errorf("verification.json lists %d tapes, shadow/ has %d", len(rec.Tapes), len(onDisk))
 	}

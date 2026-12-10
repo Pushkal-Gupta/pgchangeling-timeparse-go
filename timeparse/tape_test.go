@@ -45,6 +45,7 @@ func sameResult(want json.RawMessage, got *Result) bool {
 
 func TestTapes(t *testing.T) {
 	tapes, _ := filepath.Glob("../shadow/*.jsonl")
+	tapes = withoutLedger(tapes)
 	qa, _ := filepath.Glob("../shadow/qa/*.jsonl") // the release-testing tapes (qa/spec.toml)
 	tapes = append(tapes, qa...)
 	if len(tapes) == 0 {

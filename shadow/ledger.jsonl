@@ -1,0 +1,2 @@
+{"date": "2026-12-10", "event": "gate", "port": "timeparse-go", "version": "0.1.2", "allowed": true, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "pass", "API coverage": "pass", "README check": "pass"}}
+{"date": "2026-12-10", "event": "release", "port": "timeparse-go", "version": "0.1.2", "gated": true, "note": "tag v0.1.2 pushed to GitHub; Go modules publish by tag"}

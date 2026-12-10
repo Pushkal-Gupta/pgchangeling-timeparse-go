@@ -41,6 +41,7 @@ func sameNumber(want, got string) bool {
 
 func TestAdapterReplaysTapes(t *testing.T) {
 	tapes, _ := filepath.Glob("../../shadow/*.jsonl")
+	tapes = withoutLedger(tapes)
 	if len(tapes) == 0 {
 		t.Skip("no tapes")
 	}

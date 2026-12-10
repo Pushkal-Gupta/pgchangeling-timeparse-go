@@ -1,0 +1,198 @@
+{
+  "api": {
+    "tool": "pgchangeling api",
+    "original": {
+      "python": "/private/tmp/claude-501/s/565772230616/scratchpad/port-audit/venv314/bin/python",
+      "modules": [
+        "pytimeparse",
+        "pytimeparse.timeparse"
+      ]
+    },
+    "source_sha256": "41cd9329b4b0f0b4c4af20beb4180c258814057c5fd822ae20d670cd8d2cac01",
+    "files": [
+      "timeparse/call.go",
+      "timeparse/decimal.go",
+      "timeparse/py.go",
+      "timeparse/timeparse.go"
+    ],
+    "counts": {
+      "constant": {
+        "names": 15,
+        "ported": 0,
+        "through_adapter_only": 0,
+        "called_by_name": 0
+      },
+      "function": {
+        "names": 4,
+        "ported": 2,
+        "through_adapter_only": 0,
+        "called_by_name": 2
+      }
+    },
+    "line": "API coverage: 2 of 4 public callables of the original ported, 2 called by name on a tape; not ported: OPT, OPTSEP",
+    "adapter_logic_flags": []
+  },
+  "names": [
+    {
+      "module": "pytimeparse",
+      "name": "parse",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "timeparse/timeparse.go: Parse",
+      "tape_calls": 2403
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "COMPILED_SIGN",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "COMPILED_TIMEFORMATS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "DAYCLOCK",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "DAYS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "HOURCLOCK",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "HOURS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "MINCLOCK",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "MINS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "MULTIPLIERS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "OPT",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "OPTSEP",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "SECCLOCK",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "SECS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "SEPARATORS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "SIGN",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "TIMEFORMATS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "WEEKS",
+      "kind": "constant",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "pytimeparse.timeparse",
+      "name": "timeparse",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "timeparse/timeparse.go: Timeparse",
+      "tape_calls": 25081
+    }
+  ],
+  "adapter_logic": [
+    {
+      "name": "parse",
+      "function": "timeparse/timeparse.go: parse",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1859,
+      "errors_without_function": 141,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "timeparse",
+      "function": "timeparse/timeparse.go: timeparse",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 0,
+      "errors_without_function": 0,
+      "through": "function",
+      "adapter_only_results": 0,
+      "flag": false
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "spec": "timeparse.py",
+  "seed": 36939574700190,
+  "reference": {
+    "python": "3.14.7",
+    "implementation": "cpython",
+    "unicode": "16.0.0",
+    "int_max_str_digits": 4300,
+    "recursion_limit": 1000,
+    "caller_frames": 0
+  },
+  "exact": false,
+  "sweep": "default",
+  "calls": 797744,
+  "matched": 797744,
+  "agreement": 1.0,
+  "wilson95": [
+    0.9999951846202257,
+    1.0
+  ],
+  "unsupported": 0,
+  "calls_by_fn": {
+    "pytimeparse.timeparse:timeparse": 531107,
+    "pytimeparse:parse": 266637
+  },
+  "sources": {
+    "probe:control": 36,
+    "probe:empty-negative": 18,
+    "probe:int-digit-limit": 22,
+    "probe:long": 9,
+    "probe:multi-byte": 75,
+    "probe:non-bmp": 39,
+    "probe:numstr-edge": 84,
+    "probe:regex": 153,
+    "probe:unicode-case": 60,
+    "probe:unicode-digits": 390,
+    "probe:whitespace": 264,
+    "probe:wrong-type": 18,
+    "random": 4000,
+    "sweep": 792576
+  },
+  "skipped": {},
+  "groups": [],
+  "verdict": "pass",
+  "reasons": [],
+  "seconds": 59.0
+}
