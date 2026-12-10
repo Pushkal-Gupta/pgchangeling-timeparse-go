@@ -129,7 +129,19 @@
       "The suite tape never reaches the except (ValueError, InvalidOperation) handler (timeparse.py lines 214 and 217): no test has a malformed number such as '1.2.3 m'. The other tapes do.",
       "coverage.py measures lines and branches of the Python code, not which alternatives inside the regular expressions were used.",
       "Each tape was recorded again with --coverage into a scratch directory; every re-recorded tape was byte for byte the committed one."
-    ]
+    ],
+    "not_ported": [],
+    "ported": {
+      "branches": [
+        12,
+        12
+      ],
+      "of_whole": [
+        12,
+        12
+      ],
+      "missed": []
+    }
   },
   "faults": [
     {

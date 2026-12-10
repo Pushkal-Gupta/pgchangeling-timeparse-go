@@ -222,6 +222,9 @@ from the count.
 | holdout | 53 of 57 | 12 of 12 |
 | all four | 53 of 57 | 12 of 12 |
 
+Branches run: 12 of 12 in the measured modules of the original, 12 of 12 in ported code.
+Nothing in the measured modules is declared not ported, so the two figures are the same.
+
 `timeparse.py` is covered in full by every tape but the suite, which never reaches the
 `except (ValueError, InvalidOperation)` handler. The four lines no tape runs are in
 `__init__.py`: the `except` clauses around reading the `VERSION` file at import.
